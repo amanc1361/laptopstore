@@ -1,12 +1,14 @@
 ARG NODE_IMAGE=node:22-alpine
 FROM ${NODE_IMAGE} AS dependencies
 USER root
+RUN rm -rf /app
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
 FROM ${NODE_IMAGE} AS builder
 USER root
+RUN rm -rf /app
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV COMMERCE_API_ORIGIN=http://backend:8080
@@ -16,6 +18,7 @@ RUN npm run build
 
 FROM ${NODE_IMAGE} AS runner
 USER root
+RUN rm -rf /app
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
