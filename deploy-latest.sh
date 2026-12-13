@@ -15,7 +15,7 @@ trap 'rm -rf -- "$work"' EXIT
 git clone -q --depth 1 --branch main https://github.com/amanc1361/laptopstore.git "$work/src"
 revision=$(git -C "$work/src" rev-parse HEAD)
 tag=selectlaptop/storefront:$revision
-docker build --label "org.opencontainers.image.revision=$revision" -t "$tag" "$work/src"
+docker build --build-arg NODE_IMAGE=ghcr.io/amanc1361/commerce-platform-admin:v1.1.1 --label "org.opencontainers.image.revision=$revision" -t "$tag" "$work/src"
 image=$(docker image inspect -f '{{.Id}}' "$tag")
 compose() {
   docker compose --env-file store.env --env-file .env.db --env-file "$1" -f compose.yaml -f compose.storefront.yaml "${@:2}"

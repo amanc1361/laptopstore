@@ -1,9 +1,12 @@
-FROM node:22-alpine AS dependencies
+ARG NODE_IMAGE=node:22-alpine
+FROM ${NODE_IMAGE} AS dependencies
+USER root
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM node:22-alpine AS builder
+FROM ${NODE_IMAGE} AS builder
+USER root
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV COMMERCE_API_ORIGIN=http://backend:8080
@@ -11,7 +14,8 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-FROM node:22-alpine AS runner
+FROM ${NODE_IMAGE} AS runner
+USER root
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
