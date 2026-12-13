@@ -1,0 +1,7 @@
+.git
+.next
+node_modules
+.aws
+.codex
+.agents
+.env*

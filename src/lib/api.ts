@@ -19,7 +19,7 @@ import type {
   StoreProfile,
 } from '@/src/domain/types';
 
-const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:18880';
+const BACKEND_URL = process.env.BACKEND_URL || process.env.COMMERCE_API_ORIGIN || 'http://localhost:18880';
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string) {

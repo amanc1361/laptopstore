@@ -1,4 +1,4 @@
-const backendOrigin = process.env.BACKEND_URL || 'http://localhost:18880';
+const backendOrigin = process.env.BACKEND_URL || process.env.COMMERCE_API_ORIGIN || 'http://localhost:18880';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

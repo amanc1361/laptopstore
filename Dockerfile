@@ -6,6 +6,7 @@ RUN npm ci
 FROM node:22-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV COMMERCE_API_ORIGIN=http://backend:8080
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run build

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const BACKEND_URL = process.env.BACKEND_URL || 'http://localhost:18880';
+const BACKEND_URL = process.env.BACKEND_URL || process.env.COMMERCE_API_ORIGIN || 'http://localhost:18880';
 const protectedPaths = ['/account', '/checkout', '/orders', '/wishlist'];
 
 function expiresSoon(token: string) {
