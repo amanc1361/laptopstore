@@ -4,7 +4,7 @@ USER root
 RUN rm -rf /app
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --include=dev
 
 FROM ${NODE_IMAGE} AS builder
 USER root
